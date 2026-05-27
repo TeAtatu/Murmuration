@@ -1,0 +1,51 @@
+# Run from repo root:
+#   docker compose -f components/docker/docker-compose.yml up -d --build
+
+services:
+  murmuration:
+    build:
+      context: ../..
+      dockerfile: components/docker/Dockerfile
+    image: murmuration:latest
+    pull_policy: build
+    container_name: murmuration
+    restart: unless-stopped
+    # Optional: cp .env.example .env in this directory, then uncomment:
+    # env_file: [.env]
+    ports:
+      - "${PORT:-8787}:8787"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 8787
+      DATA_DIR: /data
+      DB_PATH: /data/murmuration.sqlite
+      LOGS_DIR: /data/logs
+      UI_DIST_DIR: /app/dist-ui
+      SECRET_KEY: ${SECRET_KEY:-change-me-set-in-components-docker-env}
+      OPENCLAW_GATEWAY_URL: ${OPENCLAW_GATEWAY_URL:-}
+      AGENT_RELAY_URL: ${AGENT_RELAY_URL:-http://host.docker.internal:8789}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      SLACK_NOTIFY_CHANNEL: ${SLACK_NOTIFY_CHANNEL:-}
+    volumes:
+      # Replaceable persistence only (sqlite, settings.json, logs, workspace)
+      - murmuration-data:/data
+      # Optional: bind host projects into workspace (set hostWorkspaceRoot in Settings)
+      # - /path/on/host:/data/workspace:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "-qO-",
+          "http://127.0.0.1:8787/api/health",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  murmuration-data:

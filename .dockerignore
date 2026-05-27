@@ -1,0 +1,9 @@
+node_modules
+dist-ui
+dist-server
+data
+.git
+.env
+components/docker/.env
+*.log
+components/expectations/node_modules

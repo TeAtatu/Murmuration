@@ -1,0 +1,4 @@
+# Convenience entrypoint from repository root.
+# See components/docker/README.md for full documentation.
+include:
+  - path: components/docker/docker-compose.yml

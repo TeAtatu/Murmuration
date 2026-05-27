@@ -1,0 +1,31 @@
+{
+  "projectName": "Murmuration",
+  "templatePath": "components/expectations/template-requirements.md",
+  "testScenarioTemplatePath": "components/testing/template-testscenario.md",
+  "components": [
+    {
+      "id": "board",
+      "label": "Board",
+      "path": "components/board/requirements",
+      "idPattern": "REQ-11xxxx"
+    },
+    {
+      "id": "card",
+      "label": "Card",
+      "path": "components/card/requirements",
+      "idPattern": "REQ-12xxxx"
+    },
+    {
+      "id": "configuration",
+      "label": "Configuration",
+      "path": "components/configuration/requirements",
+      "idPattern": "REQ-10xxxx"
+    },
+    {
+      "id": "expectations",
+      "label": "Expectations",
+      "path": "components/expectations/requirements",
+      "idPattern": "REQ-RQxxxx"
+    }
+  ]
+}
