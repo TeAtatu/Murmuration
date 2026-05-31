@@ -16,6 +16,12 @@
       "idPattern": "REQ-12xxxx"
     },
     {
+      "id": "scheduling",
+      "label": "Scheduling",
+      "path": "components/scheduling/requirements",
+      "idPattern": "REQ-13xxxx"
+    },
+    {
       "id": "configuration",
       "label": "Configuration",
       "path": "components/configuration/requirements",
