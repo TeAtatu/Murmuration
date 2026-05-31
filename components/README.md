@@ -38,6 +38,7 @@ When [README](../README.md) and a REQ conflict, **implement the REQ** for that s
 | --- | --- | --- | --- |
 | **Board** | [board/README.md](./board/README.md) | `REQ-11xxxx` | Kanban columns and board layout |
 | **Card** | [card/README.md](./card/README.md) | `REQ-12xxxx` | Task fields, detail panel, per-card actions |
+| **Scheduling** | [scheduling/README.md](./scheduling/README.md) | `REQ-13xxxx` | One-off & recurring schedules, occurrences, instances |
 | **Configuration** | [configuration/README.md](./configuration/README.md) | `REQ-10xxxx` | Roles, agents, routing, settings |
 | **Expectations** | [expectations/README.md](./expectations/README.md) | `REQ-RQxxxx` | UI to add/view/edit `REQ-*.md` (**portable**) |
 | **Skill** | [skill/README.md](./skill/README.md) | — | OpenClaw agent skill + wake/notify hooks |
@@ -60,6 +61,7 @@ When [README](../README.md) and a REQ conflict, **implement the REQ** for that s
 | `REQ-10xxxx` | Configuration |
 | `REQ-11xxxx` | Board |
 | `REQ-12xxxx` | Card |
+| `REQ-13xxxx` | Scheduling |
 | `REQ-RQxxxx` | Expectations (meta) |
 
 Reserve the next free number in each range when adding a file.
@@ -89,6 +91,7 @@ See [expectations/PORTABLE.md](./expectations/PORTABLE.md) for reuse in another 
 | --- | --- | --- |
 | Board | `REQ-110001`–`REQ-110005` | Columns, tiles, create, move, TV layout |
 | Card | `REQ-120001`–`REQ-120007` | Panel, edit, resource, run, approve, terminal, events |
+| Scheduling | `REQ-130001`–`REQ-130004` | Define schedules, materialize occurrences, 1-year view, instance linkage |
 | Configuration | `REQ-100001`–`REQ-100007` | Settings API, roles, agents, resources, tabbed UI |
 | Expectations | `REQ-RQ0001`–`REQ-RQ0008` | Requirements editor + success criteria |
 | Skill | — | OpenClaw skill; canonical copy in `Skills/murmuration/` |

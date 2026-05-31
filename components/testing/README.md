@@ -16,8 +16,20 @@ This folder is **not** a runtime feature of Murmuration. It holds shared formats
 | File | Use |
 | --- | --- |
 | [template-testscenario.md](./template-testscenario.md) | Structure for `TS-n` scenarios linked to `[SC-n]` |
+| [scenarios/](./scenarios/) | Standalone scenario files named `{REQ-ID}_SC-{n}_{short_description}.md` |
 
-Test scenarios may live inside a `REQ-*.md` file or in separate files under a component’s `requirements/` folder — pick one convention per project and document it here when decided.
+**Project convention:** each requirement keeps its primary scenarios inside its
+own `REQ-*.md`. When a scenario needs to be tracked or executed on its own (for
+example a regression fix or a cross-component e2e check), add a standalone file
+under [scenarios/](./scenarios/) named `{REQ-ID}_SC-{n}_{short_description}.md`
+and link it back to the requirement it covers.
+
+## Scenarios index
+
+| File | Covers | Type |
+| --- | --- | --- |
+| [scenarios/REQ-110003_SC-3_add_card_empty_title.md](./scenarios/REQ-110003_SC-3_add_card_empty_title.md) | REQ-110003 SC-3 | `e2e` |
+| [scenarios/REQ-130003_SC-7_schedules_calendar_default.md](./scenarios/REQ-130003_SC-7_schedules_calendar_default.md) | REQ-130003 SC-7, SC-8 | `e2e` |
 
 ## Conventions
 

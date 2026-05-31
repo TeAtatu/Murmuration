@@ -22,6 +22,8 @@ function testCard(overrides: Partial<Card> = {}): Card {
     startDate: "",
     dueDate: "",
     rejectionNotes: "",
+    scheduleId: "",
+    scheduledFor: "",
     createdAt: now,
     updatedAt: now,
     ...overrides,

@@ -25,6 +25,44 @@ export interface Card {
   startDate: string;
   dueDate: string;
   rejectionNotes: string;
+  /** Id of the schedule that generated this card; empty for one-off cards. */
+  scheduleId: string;
+  /** ISO datetime of the scheduled occurrence this card instance represents. */
+  scheduledFor: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type RecurrenceMode = "once" | "recurring";
+
+/**
+ * A schedule is a reusable card template plus a recurrence rule. The scheduler
+ * materializes Planned cards (instances) from it at each occurrence.
+ */
+export interface Schedule {
+  id: string;
+  title: string;
+  description: string;
+  role: string;
+  taskType: string;
+  resource: string;
+  tags: string[];
+  recurrence: RecurrenceMode;
+  /** 5-field cron expression; used when recurrence === "recurring". */
+  cron: string;
+  /** IANA timezone the cron wall clock is evaluated in (default "UTC"). */
+  timezone: string;
+  /** ISO datetime. For "once" this is the single fire time; for "recurring" the earliest occurrence. */
+  startDate: string;
+  /** ISO datetime. Optional upper bound; no occurrences after this. */
+  endDate: string;
+  enabled: boolean;
+  /** When true, materialized cards are auto-run immediately; otherwise they land in Planned. */
+  autoRun: boolean;
+  /** ISO datetime the scheduler last materialized an occurrence for this schedule. */
+  lastRunAt: string;
+  /** Cached ISO datetime of the next occurrence (informational; recomputed on read). */
+  nextRunAt: string;
   createdAt: string;
   updatedAt: string;
 }

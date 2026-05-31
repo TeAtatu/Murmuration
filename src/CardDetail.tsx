@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import type { Card, CardEvent, Settings } from "./types";
+import type { Card, CardEvent, Schedule, Settings } from "./types";
 import { resourceLabel } from "./types";
 import { api } from "./api";
 import { allowedTargets } from "./workflow";
+import { describeRecurrence, formatDateTime } from "./recurrence";
 
 type Props = {
   cardId: string;
@@ -26,12 +27,18 @@ export function CardDetail({
   const [events, setEvents] = useState<CardEvent[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [rejectNotes, setRejectNotes] = useState("");
+  const [schedule, setSchedule] = useState<Schedule | null>(null);
 
   const load = async () => {
     const c = await api.card(cardId);
     setCard(c);
     setDraft(c);
     setEvents(await api.logs(cardId));
+    if (c.scheduleId) {
+      api.schedule(c.scheduleId).then(setSchedule).catch(() => setSchedule(null));
+    } else {
+      setSchedule(null);
+    }
   };
 
   useEffect(() => {
@@ -96,6 +103,20 @@ export function CardDetail({
               <span className="warn-text"> — required before run</span>
             )}
           </p>
+          {card.scheduleId && (
+            <p className="schedule-note">
+              <strong>⟳ Scheduled instance</strong>
+              {card.scheduledFor && (
+                <> · occurrence {formatDateTime(card.scheduledFor, schedule?.timezone)}</>
+              )}
+              {schedule && (
+                <>
+                  <br />
+                  From schedule “{schedule.title}” — {describeRecurrence(schedule)}
+                </>
+              )}
+            </p>
+          )}
         </>
       ) : (
         <div className="form-grid">

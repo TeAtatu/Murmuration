@@ -1,4 +1,11 @@
-import type { Card, CardEvent, Settings } from "./types";
+import type {
+  Card,
+  CardEvent,
+  Settings,
+  Schedule,
+  OccurrencesResponse,
+  AgendaResponse,
+} from "./types";
 
 const base = "/api";
 
@@ -37,4 +44,26 @@ export const api = {
   settings: () => request<Settings>("/settings"),
   saveSettings: (s: Settings) =>
     request<Settings>("/settings", { method: "PUT", body: JSON.stringify(s) }),
+
+  schedules: () => request<Schedule[]>("/schedules"),
+  schedule: (id: string) => request<Schedule>(`/schedules/${id}`),
+  createSchedule: (data: Partial<Schedule>) =>
+    request<Schedule>("/schedules", { method: "POST", body: JSON.stringify(data) }),
+  updateSchedule: (id: string, data: Partial<Schedule>) =>
+    request<Schedule>(`/schedules/${id}`, { method: "PATCH", body: JSON.stringify(data) }),
+  deleteSchedule: (id: string) =>
+    request<{ ok: boolean }>(`/schedules/${id}`, { method: "DELETE" }),
+  occurrences: (id: string, until?: string, limit = 1000) => {
+    const q = new URLSearchParams();
+    if (until) q.set("until", until);
+    q.set("limit", String(limit));
+    return request<OccurrencesResponse>(`/schedules/${id}/occurrences?${q.toString()}`);
+  },
+  instances: (id: string) => request<Card[]>(`/schedules/${id}/instances`),
+  allOccurrences: (until?: string) =>
+    request<AgendaResponse>(`/occurrences${until ? `?until=${encodeURIComponent(until)}` : ""}`),
+  runScheduleNow: (id: string) =>
+    request<{ created: number; cards: Card[] }>(`/schedules/${id}/run-now`, {
+      method: "POST",
+    }),
 };

@@ -5,6 +5,7 @@ import { api } from "./api";
 import { canTransition } from "./workflow";
 import { CardDetail } from "./CardDetail";
 import { SettingsModal } from "./SettingsModal";
+import { SchedulesModal } from "./SchedulesModal";
 import "./App.css";
 
 export function App() {
@@ -13,6 +14,7 @@ export function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [openInEdit, setOpenInEdit] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [showSchedules, setShowSchedules] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [newTitle, setNewTitle] = useState("");
 
@@ -30,7 +32,10 @@ export function App() {
   const byStatus = (status: CardStatus) => cards.filter((c) => c.status === status);
 
   const createCard = async () => {
-    if (!newTitle.trim()) return;
+    if (!newTitle.trim()) {
+      setError("Enter a title before adding a card");
+      return;
+    }
     try {
       const c = await api.createCard({ title: newTitle.trim() });
       setNewTitle("");
@@ -76,6 +81,9 @@ export function App() {
         <button type="button" className="primary" onClick={() => void createCard()}>
           Add card
         </button>
+        <button type="button" onClick={() => setShowSchedules(true)}>
+          Schedules
+        </button>
         <button type="button" onClick={() => setShowSettings(true)}>
           Settings
         </button>
@@ -114,7 +122,15 @@ export function App() {
                       setSelectedId(card.id);
                     }}
                   >
-                    <div className="title">{card.title}</div>
+                    <div className="title">
+                      {card.title}
+                      {card.scheduleId && (
+                        <span className="badge" title="Created from a schedule">
+                          {" "}
+                          ⟳ scheduled
+                        </span>
+                      )}
+                    </div>
                     <div className="meta">
                       {card.role || "No role"} · {card.approvalMode}
                       {noRes ? " · ⚠ no resource" : ""}
@@ -147,6 +163,18 @@ export function App() {
             />
           </div>
         </div>
+      )}
+      {showSchedules && (
+        <SchedulesModal
+          settings={settings}
+          onClose={() => setShowSchedules(false)}
+          onChanged={() => void refresh()}
+          onOpenInstance={(cardId) => {
+            setShowSchedules(false);
+            setOpenInEdit(false);
+            setSelectedId(cardId);
+          }}
+        />
       )}
       {showSettings && (
         <SettingsModal

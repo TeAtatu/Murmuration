@@ -5,6 +5,7 @@ import path from "node:path";
 import { router } from "./routes.js";
 import { loadSettings } from "./settings.js";
 import { repoRoot } from "./paths.js";
+import { startScheduler } from "./scheduler.js";
 
 const PORT = Number(process.env.PORT || 8788);
 const app = express();
@@ -22,6 +23,7 @@ if (fs.existsSync(path.join(uiDir, "index.html"))) {
 }
 
 loadSettings();
+startScheduler();
 
 app.listen(PORT, () => {
   console.log(`Murmuration http://localhost:${PORT}`);

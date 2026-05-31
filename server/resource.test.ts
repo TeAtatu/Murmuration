@@ -18,6 +18,8 @@ const base: Card = {
   startDate: "",
   dueDate: "",
   rejectionNotes: "",
+  scheduleId: "",
+  scheduledFor: "",
   createdAt: "",
   updatedAt: "",
 };

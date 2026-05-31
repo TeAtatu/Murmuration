@@ -9,7 +9,19 @@ import {
   deleteCard,
   purgeByStatus,
   listEvents,
+  listSchedules,
+  getSchedule,
+  insertSchedule,
+  updateSchedule,
+  deleteSchedule,
+  listCardsBySchedule,
 } from "./db.js";
+import {
+  buildSchedule,
+  upcomingOccurrences,
+  resolveHorizon,
+} from "./scheduleService.js";
+import { runScheduleDue, refreshNextRun } from "./scheduler.js";
 import { loadSettings, persistSettings, validateSettings } from "./settings.js";
 import { resolveResource } from "./resource.js";
 import { canTransition, transitionCard } from "./workflow.js";
@@ -95,6 +107,8 @@ router.post("/cards", (req, res) => {
     startDate: "",
     dueDate: "",
     rejectionNotes: "",
+    scheduleId: "",
+    scheduledFor: "",
     createdAt: now,
     updatedAt: now,
   };
@@ -225,6 +239,120 @@ router.get("/cards/:id/terminal", (req, res) => {
 
 router.get("/cards/:id/logs", (req, res) => {
   res.json(listEvents(req.params.id));
+});
+
+// === Schedules (one-off and recurring task templates) ===
+
+router.get("/schedules", (_req, res) => {
+  const now = Date.now();
+  const schedules = listSchedules().map((s) => refreshNextRun(s, now));
+  res.json(schedules);
+});
+
+router.post("/schedules", (req, res) => {
+  const v = buildSchedule(req.body);
+  if (!v.ok) {
+    res.status(400).json({ error: v.error, code: "INVALID_SCHEDULE" });
+    return;
+  }
+  insertSchedule(v.schedule);
+  // Fire any occurrence already due (e.g. a one-off with a past/now start).
+  runScheduleDue(v.schedule);
+  res.status(201).json(getSchedule(v.schedule.id) ?? v.schedule);
+});
+
+router.get("/schedules/:id", (req, res) => {
+  const schedule = getSchedule(req.params.id);
+  if (!schedule) {
+    res.status(404).json({ error: "Schedule not found" });
+    return;
+  }
+  res.json(refreshNextRun(schedule));
+});
+
+router.patch("/schedules/:id", (req, res) => {
+  const existing = getSchedule(req.params.id);
+  if (!existing) {
+    res.status(404).json({ error: "Schedule not found" });
+    return;
+  }
+  const v = buildSchedule(req.body, existing);
+  if (!v.ok) {
+    res.status(400).json({ error: v.error, code: "INVALID_SCHEDULE" });
+    return;
+  }
+  updateSchedule(v.schedule);
+  res.json(v.schedule);
+});
+
+router.delete("/schedules/:id", (req, res) => {
+  if (!getSchedule(req.params.id)) {
+    res.status(404).json({ error: "Schedule not found" });
+    return;
+  }
+  deleteSchedule(req.params.id);
+  res.json({ ok: true });
+});
+
+router.get("/schedules/:id/occurrences", (req, res) => {
+  const schedule = getSchedule(req.params.id);
+  if (!schedule) {
+    res.status(404).json({ error: "Schedule not found" });
+    return;
+  }
+  const now = Date.now();
+  const until = resolveHorizon(req.query.until as string | undefined, now);
+  const limit = Math.min(parseInt((req.query.limit as string) || "1000", 10) || 1000, 5000);
+  res.json({
+    scheduleId: schedule.id,
+    timezone: schedule.timezone,
+    horizon: new Date(until).toISOString(),
+    occurrences: upcomingOccurrences(schedule, until, limit, now),
+  });
+});
+
+router.get("/schedules/:id/instances", (req, res) => {
+  if (!getSchedule(req.params.id)) {
+    res.status(404).json({ error: "Schedule not found" });
+    return;
+  }
+  res.json(listCardsBySchedule(req.params.id));
+});
+
+router.post("/schedules/:id/run-now", (req, res) => {
+  const schedule = getSchedule(req.params.id);
+  if (!schedule) {
+    res.status(404).json({ error: "Schedule not found" });
+    return;
+  }
+  const created = runScheduleDue(schedule);
+  res.json({ created: created.length, cards: created });
+});
+
+// Global agenda: upcoming occurrences across all schedules (up to one year).
+router.get("/occurrences", (req, res) => {
+  const now = Date.now();
+  const until = resolveHorizon(req.query.until as string | undefined, now);
+  const perSchedule = Math.min(
+    parseInt((req.query.limit as string) || "500", 10) || 500,
+    2000,
+  );
+  const items = listSchedules()
+    .filter((s) => s.enabled)
+    .flatMap((s) =>
+      upcomingOccurrences(s, until, perSchedule, now).map((o) => ({
+        scheduleId: s.id,
+        title: s.title,
+        role: s.role,
+        resource: s.resource,
+        recurrence: s.recurrence,
+        timezone: s.timezone,
+        at: o.at,
+        instanceId: o.instanceId,
+      })),
+    )
+    .sort((a, b) => a.at.localeCompare(b.at));
+  res.json({ horizon: new Date(until).toISOString(), occurrences: items });
 });
 
 router.post("/wake", (req, res) => {

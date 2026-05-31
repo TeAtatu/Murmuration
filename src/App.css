@@ -477,3 +477,269 @@ button:disabled {
 .warn-text {
   color: var(--warn);
 }
+
+/* === Scheduling === */
+
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.badge.muted {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.schedule-note {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.schedules-modal {
+  width: min(960px, 96vw);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.schedules-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.schedules-head .toolbar {
+  margin: 0;
+}
+
+.schedules-body {
+  display: flex;
+  gap: 1rem;
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.75rem;
+}
+
+.schedules-list {
+  flex: 0 0 240px;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  padding-right: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.schedule-row {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface2);
+  color: var(--text);
+}
+
+.schedule-row:hover {
+  border-color: var(--accent);
+}
+
+.schedule-row.selected {
+  outline: 2px solid var(--accent);
+}
+
+.schedule-row .title {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.schedule-row .meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.schedules-detail {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.schedules-detail h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.occurrence-agenda {
+  margin-top: 0.75rem;
+}
+
+.agenda-group {
+  margin-bottom: 0.75rem;
+}
+
+.agenda-month {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.agenda-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.agenda-group li {
+  font-size: 0.8rem;
+  color: var(--text);
+  padding: 0.15rem 0;
+}
+
+.recurrence-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem;
+  background: var(--surface2);
+}
+
+.recurrence-builder code {
+  color: var(--accent);
+}
+
+.weekday-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.weekday {
+  padding: 0.3rem 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 6px;
+}
+
+.weekday.active {
+  background: #3d8fd4;
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Calendar view */
+.calendar {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.calendar-title {
+  min-width: 9rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.calendar-hint {
+  margin-left: auto;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.calendar-weekdays {
+  margin-bottom: 2px;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0.2rem 0;
+}
+
+.calendar-cell {
+  min-height: 84px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.calendar-cell.muted {
+  opacity: 0.45;
+}
+
+.calendar-cell.today {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.calendar-daynum {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+.calendar-chip {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  padding: 0.12rem 0.3rem;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: rgba(94, 179, 246, 0.18);
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+button.calendar-chip {
+  cursor: pointer;
+}
+
+.calendar-chip.created {
+  background: rgba(127, 217, 154, 0.2);
+  border-color: rgba(127, 217, 154, 0.5);
+}
+
+.calendar-more {
+  font-size: 0.66rem;
+  color: var(--muted);
+}

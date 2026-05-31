@@ -22,8 +22,61 @@ export interface Card {
   startDate: string;
   dueDate: string;
   rejectionNotes: string;
+  scheduleId: string;
+  scheduledFor: string;
   createdAt: string;
   updatedAt: string;
+}
+
+export type RecurrenceMode = "once" | "recurring";
+
+export interface Schedule {
+  id: string;
+  title: string;
+  description: string;
+  role: string;
+  taskType: string;
+  resource: string;
+  tags: string[];
+  recurrence: RecurrenceMode;
+  cron: string;
+  timezone: string;
+  startDate: string;
+  endDate: string;
+  enabled: boolean;
+  autoRun: boolean;
+  lastRunAt: string;
+  nextRunAt: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Occurrence {
+  at: string;
+  instanceId: string | null;
+}
+
+export interface OccurrencesResponse {
+  scheduleId: string;
+  timezone: string;
+  horizon: string;
+  occurrences: Occurrence[];
+}
+
+export interface AgendaOccurrence {
+  scheduleId: string;
+  title: string;
+  role: string;
+  resource: string;
+  recurrence: RecurrenceMode;
+  timezone: string;
+  at: string;
+  instanceId: string | null;
+}
+
+export interface AgendaResponse {
+  horizon: string;
+  occurrences: AgendaOccurrence[];
 }
 
 export interface CardEvent {
