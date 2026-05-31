@@ -3,5 +3,3 @@ dist-ui/
 dist-server/
 data/
 *.log
-
-components/expectations/murmuration.manifest.json
